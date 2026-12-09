@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Inkling landing page for a minimal plain-text Windows editor built in Go. Dark blue and black flat design, no gradients, pill navbar, animated typing hero with blinking cursor, features grid, how-it-works steps, download button for Inkpad.exe.">
+<title>Inkling — A Minimal Text Editor for Windows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --base: #060911;
+    --surface: #0C1120;
+    --surface-2: #101829;
+    --edge: #1C2B45;
+    --edge-soft: #162038;
+    --blue: #1A42E8;
+    --blue-mid: #2D56F0;
+    --text: #D8E4F5;
+    --text-mid: #7A96BC;
+    --text-dim: #38506E;
+    --white: #ffffff;
+    --nav-bg: #0C1120;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--base);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  .nav-wrapper {
+    position: fixed;
+    top: 20px;
+    left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: 0 24px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    background: var(--nav-bg);
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    padding: 7px 8px 7px 20px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.2px;
+    margin-right: auto;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .nav-logo-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 7px 15px;
+    border-radius: 999px;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-download { margin-left: 10px; }
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 999px;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-pill:hover { background: var(--blue-mid); }
+  .btn-pill svg { flex-shrink: 0; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px 80px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    padding: 5px 14px 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-mid);
+    letter-spacing: 0.2px;
+    margin-bottom: 36px;
+  }
+
+  .hero-eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -3px;
+    color: var(--white);
+    max-width: 740px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 span { color: var(--blue); }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-mid);
+    max-width: 460px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 72px;
+  }
+
+  .btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 999px;
+    transition: background 0.15s;
+  }
+
+  .btn-hero:hover { background: var(--blue-mid); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 13px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .btn-ghost:hover { color: var(--white); border-color: var(--blue); }
+
+  /* ── MOCK EDITOR ── */
+  .editor-mockup {
+    width: 100%;
+    max-width: 740px;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+
+  .editor-chrome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .chrome-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .chrome-dot.red    { background: #FF5F57; }
+  .chrome-dot.yellow { background: #FEBC2E; }
+  .chrome-dot.green  { background: #28C840; }
+
+  .chrome-title {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dim);
+  }
+
+  .editor-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--edge-soft);
+  }
+
+  .toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 24px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    cursor: default;
+    user-select: none;
+  }
+
+  .toolbar-btn.active { background: var(--edge); color: var(--text); }
+  .toolbar-sep { width: 1px; height: 16px; background: var(--edge); margin: 0 4px; }
+
+  .editor-tabs {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 14px;
+    gap: 2px;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .editor-tab {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 6px 6px 0 0;
+    color: var(--text-dim);
+    cursor: default;
+    user-select: none;
+  }
+
+  .editor-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--edge);
+    border-bottom: 1px solid var(--surface);
+    margin-bottom: -1px;
+  }
+
+  .editor-body {
+    padding: 28px 36px 36px;
+    min-height: 220px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .editor-line { display: flex; align-items: baseline; min-height: 26px; }
+  .editor-line-num { width: 32px; color: var(--text-dim); font-size: 12px; user-select: none; flex-shrink: 0; }
+  .editor-text { flex: 1; }
+
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--blue);
+    vertical-align: text-bottom;
+    margin-left: 1px;
+    animation: blink-cursor 1.06s step-end infinite;
+  }
+
+  @keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .suggestion { display: inline; color: var(--text-dim); }
+
+  .editor-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+    border-top: 1px solid var(--edge);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .status-theme { display: flex; align-items: center; gap: 6px; }
+  .theme-swatch { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--edge);
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .stat {
+    padding: 48px 24px;
+    text-align: center;
+    border-right: 1px solid var(--edge);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-value {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-mid);
+    margin-top: 8px;
+  }
+
+  /* ── FEATURES ── */
+  #features {
+    padding: 100px 24px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    max-width: 480px;
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-mid);
+    max-width: 400px;
+    line-height: 1.65;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .feature-card {
+    background: var(--surface);
+    padding: 36px 30px;
+    border-right: 1px solid var(--edge);
+    border-bottom: 1px solid var(--edge);
+    transition: background 0.15s;
+  }
+
+  .feature-card:nth-child(3),
+  .feature-card:nth-child(6) { border-right: none; }
+
+  .feature-card:nth-child(4),
+  .feature-card:nth-child(5),
+  .feature-card:nth-child(6) { border-bottom: none; }
+
+  .feature-card:hover { background: var(--surface-2); }
+
+  .feature-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    font-size: 18px;
+  }
+
+  .feature-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+
+  .feature-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-mid);
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how-it-works {
+    padding: 100px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    margin-top: 56px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .step {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding: 32px 36px;
+    border-bottom: 1px solid var(--edge);
+    background: var(--surface);
+    transition: background 0.15s;
+  }
+
+  .step:last-child { border-bottom: none; }
+  .step:hover { background: var(--surface-2); }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--base);
+    border: 1px solid var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-body { flex: 1; }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 7px;
+    letter-spacing: -0.2px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 100px 24px;
+    text-align: center;
+  }
+
+  .cta-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    padding: 64px 48px;
+  }
+
+  .cta-box h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    margin-bottom: 14px;
+    line-height: 1.1;
+  }
+
+  .cta-box p {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    line-height: 1.65;
+  }
+
+  .cta-meta {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--edge);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .footer-logo-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .footer-logo-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .footer-copy { font-size: 13px; color: var(--text-dim); }
+
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-links a:hover { color: var(--text-mid); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { max-width: 100%; }
+    .nav-links { display: none; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(3) { border-top: 1px solid var(--edge); }
+    .stat:nth-child(4) { border-top: 1px solid var(--edge); }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card { border-right: none !important; }
+    .feature-card:nth-child(6) { border-bottom: none; }
+    .feature-card:not(:last-child) { border-bottom: 1px solid var(--edge) !important; }
+    .cta-box { padding: 44px 24px; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .steps { border-radius: 8px; }
+    .step { padding: 24px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; opacity: 1; }
+    .hero-eyebrow-dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<div class="nav-wrapper">
+  <nav>
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-dot"></span>
+      Inkling
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+    </ul>
+    <a href="Inkpad-Final-v4.exe" download class="btn-pill nav-download">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 1v8M4 6l3 3 3-3M2 11h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Download
+    </a>
+  </nav>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-eyebrow-dot"></span>
+    Free · Windows · No dependencies
+  </div>
+
+  <h1>Write more.<br><span>Think less.</span></h1>
+  <p class="hero-sub">A minimal plain-text editor that learns your language as you type — with smart suggestions, autocorrect, and optional AI, all built on zero third-party modules.</p>
+
+  <div class="hero-actions">
+    <a href="Inkpad-Final-v4.exe" download class="btn-hero">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 2v9M5 8l3 3 3-3M2 13h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Download for Windows
+    </a>
+    <a href="#features" class="btn-ghost">
+      See features
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Mock editor -->
+  <div class="editor-mockup">
+    <div class="editor-chrome">
+      <span class="chrome-dot red"></span>
+      <span class="chrome-dot yellow"></span>
+      <span class="chrome-dot green"></span>
+      <span class="chrome-title">meeting-notes.txt — Inkling</span>
+    </div>
+    <div class="editor-toolbar">
+      <span class="toolbar-btn active">B</span>
+      <span class="toolbar-btn" style="font-style:italic">I</span>
+      <span class="toolbar-btn" style="text-decoration:underline">U</span>
+      <span class="toolbar-sep"></span>
+      <span class="toolbar-btn">H1</span>
+      <span class="toolbar-btn">≡</span>
+      <span class="toolbar-sep"></span>
+      <span class="toolbar-btn">🎨</span>
+      <span class="toolbar-btn">🎤</span>
+    </div>
+    <div class="editor-tabs">
+      <div class="editor-tab active">meeting-notes.txt</div>
+      <div class="editor-tab">ideas.md</div>
+      <div class="editor-tab">+ </div>
+    </div>
+    <div class="editor-body" id="editor-body">
+      <div class="editor-line">
+        <span class="editor-line-num">1</span>
+        <span class="editor-text" id="typing-line"></span>
+      </div>
+      <div class="editor-line" id="line2" style="display:none">
+        <span class="editor-line-num">2</span>
+        <span class="editor-text" id="typing-line2"></span>
+      </div>
+      <div class="editor-line" id="line3" style="display:none">
+        <span class="editor-line-num">3</span>
+        <span class="editor-text" id="typing-line3"></span>
+      </div>
+    </div>
+    <div class="editor-status">
+      <span>Ln 3, Col 42 · 48 words</span>
+      <span class="status-theme">
+        <span class="theme-swatch" style="background:#1B3FE8"></span>
+        Inkling dark
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-strip">
+  <div class="stat">
+    <div class="stat-value">0</div>
+    <div class="stat-label">Third-party dependencies</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">4</div>
+    <div class="stat-label">Built-in themes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">10MB</div>
+    <div class="stat-label">Single .exe download</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">Go</div>
+    <div class="stat-label">Built with</div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="section-header">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything a writer needs. Nothing they don't.</h2>
+    <p class="section-sub">Inkling strips away the noise so you can focus on words — with smart tools that stay out of your way until you need them.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">💡</div>
+      <div class="feature-title">Next-word suggestions</div>
+      <div class="feature-desc">As you write, Inkling predicts what comes next using a statistical language model trained on real text. Tab accepts — press again for the next candidate, Esc to dismiss.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">✅</div>
+      <div class="feature-title">Autocorrect that learns</div>
+      <div class="feature-desc">Corrections fire on Space, Enter, and punctuation. The moment you press Backspace, the last autocorrect is undone. Right-click any word to pick alternatives or add it to your personal dictionary.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">Optional AI completion</div>
+      <div class="feature-desc">Connect any OpenAI-compatible API — your own key, your own model. Inkling sends up to 1,000 characters of context and returns a continuation. No account required to use the core editor.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <div class="feature-title">Four themes + custom</div>
+      <div class="feature-desc">Switch between Notepad light, Inkling dark, Ocean, and Rose — or spin up the custom color wheel to dial in your exact palette. All settings persist between sessions.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📄</div>
+      <div class="feature-title">Rich text & plain text</div>
+      <div class="feature-desc">RTF files preserve bold, italic, font family, size, and color. Plain text files stay plain. The toolbar handles bold, italic, underline, strikethrough, subscript, headings, links, lists, and tables.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎤</div>
+      <div class="feature-title">Voice typing</div>
+      <div class="feature-desc">The microphone button opens Windows voice typing (Win+H) so you can dictate without touching the keyboard. Availability depends on your Windows language and microphone settings.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how-it-works">
+  <div class="section-header">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Up and writing in under a minute.</h2>
+    <p class="section-sub">No installer wizard, no account, no telemetry — just a single executable that works from the moment you launch it.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Download the .exe</div>
+        <div class="step-desc">One file. About 10 MB. No runtime, no redistributables, no admin rights needed. Drop it anywhere and run it.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Open any text file</div>
+        <div class="step-desc">Drag a .txt, .md, .rtf, or .eml into the window — or start typing on a blank tab. Autocorrect and next-word suggestions activate immediately on supported file types.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Set your theme and font</div>
+        <div class="step-desc">Pick a built-in theme or build one with the color wheel. Adjust the font family and size to your preference. Everything is saved automatically to your Inkling settings file.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Optionally connect AI</div>
+        <div class="step-desc">Go to AI → Online AI settings, fill in your API base URL, key, and model, and toggle it on. Any OpenAI-compatible service works. The editor is fully useful without it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Your next document is waiting.</h2>
+    <p>Inkling is free, open source, and built to last — no subscriptions, no cloud, no compromise on simplicity.</p>
+    <a href="Inkpad-Final-v4.exe" download class="btn-hero" style="justify-content:center;width:100%;max-width:280px;margin:0 auto;display:flex;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 2v9M5 8l3 3 3-3M2 13h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Download for Windows
+    </a>
+    <p class="cta-meta">Windows 10 / 11 · 64-bit · Free forever</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a href="#" class="footer-logo">
+    <span class="footer-logo-dot"></span>
+    <span class="footer-logo-name">Inkling</span>
+  </a>
+  <ul class="footer-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="Inkpad-Final-v4.exe" download>Download</a></li>
+  </ul>
+  <span class="footer-copy">Built with Go · No dependencies · Open source</span>
+</footer>
+
+<script>
+  // Typing animation
+  const lines = [
+    { el: 'typing-line', row: 'line1', text: 'Team standup — Thursday 8 Dec' },
+    { el: 'typing-line2', row: 'line2', text: '' },
+    { el: 'typing-line3', row: 'line3', text: 'Shipped the new editor build, fixed autocorrect on ' },
+  ];
+
+  const suggestionWord = 'punctuation';
+
+  let lineIdx = 0;
+  let charIdx = 0;
+  let phase = 'type'; // type | pause | suggestion | done
+
+  function getEl(id) { return document.getElementById(id); }
+
+  function renderCursor(lineId, text, suggestion) {
+    const el = getEl(lineId);
+    if (!el) return;
+    el.innerHTML = text
+      + '<span class="cursor"></span>'
+      + (suggestion ? '<span class="suggestion">' + suggestion + '</span>' : '');
+  }
+
+  function tick() {
+    const line = lines[lineIdx];
+    const rowEl = getEl(line.row);
+    if (rowEl) rowEl.style.display = 'flex';
+
+    if (phase === 'type') {
+      charIdx++;
+      const typed = line.text.slice(0, charIdx);
+      renderCursor(line.el, typed, '');
+      if (charIdx >= line.text.length) {
+        if (lineIdx === lines.length - 1) {
+          phase = 'suggestion';
+          setTimeout(tick, 400);
+          return;
+        } else {
+          phase = 'pause';
+          setTimeout(tick, 180);
+          return;
+        }
+      }
+      const delay = 42 + Math.random() * 60;
+      setTimeout(tick, delay);
+    } else if (phase === 'pause') {
+      lineIdx++;
+      charIdx = 0;
+      phase = 'type';
+      setTimeout(tick, 80);
+    } else if (phase === 'suggestion') {
+      // Show grey suggestion
+      const typed = lines[lines.length - 1].text;
+      renderCursor('typing-line3', typed, suggestionWord);
+      phase = 'done';
+      setTimeout(acceptSuggestion, 1800);
+    } else if (phase === 'done') {
+      // Static after done
+      const typed = lines[lines.length - 1].text + suggestionWord;
+      getEl('typing-line3').innerHTML = typed + '<span class="cursor"></span>';
+    }
+  }
+
+  // Kick off after a short delay
+  setTimeout(tick, 800);
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  function acceptSuggestion() {
+    const typed = lines[lines.length - 1].text + suggestionWord + '.';
+    getEl('typing-line3').innerHTML = typed + '<span class="cursor"></span>';
+  }
+</script>
+</body>
+</html>
